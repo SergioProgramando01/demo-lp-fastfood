@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Grill | Pedidos WhatsApp</title>
+    <meta name="description"
+        content="Las mejores hamburguesas artesanales de Cúcuta. Pide a domicilio por WhatsApp. Menú variado: Hamburguesas, Perros y Bebidas.">
+    <meta name="keywords" content="hamburguesas, comida rápida, domicilio, cúcuta, restaurante">
+    <meta name="robots" content="index, follow">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/burguer.css">
+</head>
+
+<body class="style-2">
+
+    <!-- BOTÓN CAMBIAR ESTILO (Eliminado) -->
+
+    <!-- CONTACTO BAR -->
+    <div class="contact-bar">
+        <div class="address-info">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Av. Cero #12-34, Cúcuta</span>
+            <a href="https://maps.app.goo.gl/vZz1mngpx3r68Tgb7" class="contact-item" target="_blank" title="Google Maps">
+                <i class="fas fa-map-location-dot"></i>
+            </a>
+            <a href="https://maps.app.goo.gl/vZz1mngpx3r68Tgb7" class="contact-item waze-btn" target="_blank" title="Waze">
+                <i class="fab fa-waze"></i>
+            </a>
+        </div>
+        <a href="https://wa.me/573054786001" class="contact-item" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>3054786001</span>
+        </a>
+    </div>
+
+    <!-- NAVBAR FIXED -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">URBAN <span>GRILL</span></a>
+
+        <div class="nav-actions">
+            <a href="index.html" style="color:var(--gray-700); text-decoration:none; font-size:0.9rem; transition:0.3s;"><i
+                    class="fas fa-arrow-left"></i> Volver</a>
+
+            <div class="cart-icon-container" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO VIDEO -->
+    <div class="hero-slider">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="assets/hero-video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>URBAN GRILL</h2>
+            <p>Las mejores hamburguesas de la ciudad</p>
+        </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filter('all', this)">TODO</button>
+        <button class="filter-btn" onclick="filter('burger', this)">BURGER</button>
+        <button class="filter-btn" onclick="filter('perros', this)">PERROS</button>
+        <button class="filter-btn" onclick="filter('bebidas', this)">BEBIDAS</button>
+    </div>
+
+    <!-- CATALOGO -->
+    <div class="menu-grid">
+        <!-- PRODUCTOS -->
+        <div class="product-card" data-cat="burger">
+            <img src="assets/burguer-1.webp" class="card-img" alt="Clásica Grill">
+            <div class="card-info">
+                <h3>CLÁSICA GRILL</h3>
+                <p>Carne 150g, queso mozzarella, vegetales frescos.</p>
+                <button class="btn-ingredients" onclick="toggleIngredients(this)">
+                    <i class="fas fa-utensils"></i> Ver ingredientes
+                </button>
+                <div class="ingredients-list" style="display:none;">
+                    <ul>
+                        <li>Carne de res 150g</li>
+                        <li>Queso mozzarella</li>
+                        <li>Lechuga fresca</li>
+                        <li>Tomate</li>
+                        <li>Cebolla</li>
+                        <li>Salsa de la casa</li>
+                    </ul>
+                </div>
+                <div class="card-bottom">
+                    <span class="price">$18.000</span>
+                    <button class="btn-add" onclick="add('Clásica Grill', 18000)">AGREGAR +</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="burger">
+            <img src="assets/burguer-2.webp" class="card-img" alt="La Bestia">
+            <div class="card-info">
+                <h3>LA BESTIA</h3>
+                <p>Doble carne, doble queso, tocineta crujiente y BBQ.</p>
+                <button class="btn-ingredients" onclick="toggleIngredients(this)">
+                    <i class="fas fa-utensils"></i> Ver ingredientes
+                </button>
+                <div class="ingredients-list" style="display:none;">
+                    <ul>
+                        <li>Doble carne de res 150g</li>
+                        <li>Doble queso cheddar</li>
+                        <li>Tocineta crujiente</li>
+                        <li>Salsa BBQ</li>
+                        <li>Cebolla caramelizada</li>
+                        <li>Pan brioche</li>
+                    </ul>
+                </div>
+                <div class="card-bottom">
+                    <span class="price">$26.000</span>
+                    <button class="btn-add" onclick="add('La Bestia', 26000)">AGREGAR +</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="burger">
+            <img src="assets/burguer-3.webp" class="card-img" alt="La Salvaje">
+            <div class="card-info">
+                <h3>LA SALVAJE</h3>
+                <p>Triple carne, queso fundido, cebolla crispy y salsa secreta.</p>
+                <button class="btn-ingredients" onclick="toggleIngredients(this)">
+                    <i class="fas fa-utensils"></i> Ver ingredientes
+                </button>
+                <div class="ingredients-list" style="display:none;">
+                    <ul>
+                        <li>Triple carne de res 150g</li>
+                        <li>Queso fundido</li>
+                        <li>Cebolla crispy</li>
+                        <li>Salsa secreta de la casa</li>
+                        <li>Lechuga</li>
+                        <li>Tomate</li>
+                    </ul>
+                </div>
+                <div class="card-bottom">
+                    <span class="price">$32.000</span>
+                    <button class="btn-add" onclick="add('La Salvaje', 32000)">AGREGAR +</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="burger">
+            <img src="assets/burguer-4.webp" class="card-img" alt="BBQ Ranch">
+            <div class="card-info">
+                <h3>BBQ RANCH</h3>
+                <p>Carne premium, salsa barbacoa, queso cheddar y tocino.</p>
+                <button class="btn-ingredients" onclick="toggleIngredients(this)">
+                    <i class="fas fa-utensils"></i> Ver ingredientes
+                </button>
+                <div class="ingredients-list" style="display:none;">
+                    <ul>
+                        <li>Carne de res premium 200g</li>
+                        <li>Salsa barbacoa casera</li>
+                        <li>Queso cheddar</li>
+                        <li>Tocino</li>
+                        <li>Cebolla</li>
+                        <li>Pan artesanal</li>
+                    </ul>
+                </div>
+                <div class="card-bottom">
+                    <span class="price">$24.000</span>
+                    <button class="btn-add" onclick="add('BBQ Ranch', 24000)">AGREGAR +</button>
+                </div>
+            </div>
+        </div>
+        <!-- PERROS -->
+        <div class="product-card" data-cat="perros">
+            <img src="assets/dog-1.webp" class="card-img" alt="Choriperro">
+            <div class="card-info">
+                <h3>CHORIPERRO</h3>
+                <p>Chorizo santarrosano con chimichurri casero.</p>
+                <button class="btn-ingredients" onclick="toggleIngredients(this)">
+                    <i class="fas fa-utensils"></i> Ver ingredientes
+                </button>
+                <div class="ingredients-list" style="display:none;">
+                    <ul>
+                        <li>Chorizo santarrosano</li>
+                        <li>Chimichurri casero</li>
+                        <li>Pan de hot dog</li>
+                        <li>Cebolla</li>
+                        <li>Tomate</li>
+                        <li>Mayonesa</li>
+                    </ul>
+                </div>
+                <div class="card-bottom">
+                    <span class="price">$15.000</span>
+                    <button class="btn-add" onclick="add('Choriperro', 15000)">AGREGAR +</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="perros">
+            <img src="assets/dog-2.webp" class="card-img" alt="Perro Americano">
+            <div class="card-info">
+                <h3>PERRO AMERICANO</h3>
+                <p>Salchicha alemana, tocino, cebolla crunchy y mostaza.</p>
+                <button class="btn-ingredients" onclick="toggleIngredients(this)">
+                    <i class="fas fa-utensils"></i> Ver ingredientes
+                </button>
+                <div class="ingredients-list" style="display:none;">
+                    <ul>
+                        <li>Salchicha alemana</li>
+                        <li>Tocino crujiente</li>
+                        <li>Cebolla crunch</li>
+                        <li>Mostaza</li>
+                        <li>Ketchup</li>
+                        <li>Pan de hot dog</li>
+                    </ul>
+                </div>
+                <div class="card-bottom">
+                    <span class="price">$14.000</span>
+                    <button class="btn-add" onclick="add('Perro Americano', 14000)">AGREGAR +</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="perros">
+            <img src="assets/dog-3.webp" class="card-img" alt="Perro Latino">
+            <div class="card-info">
+                <h3>PERRO LATINO</h3>
+                <p>Salchicha colombiana, queso fresco, aguacate y salsa rosa.</p>
+                <button class="btn-ingredients" onclick="toggleIngredients(this)">
+                    <i class="fas fa-utensils"></i> Ver ingredientes
+                </button>
+                <div class="ingredients-list" style="display:none;">
+                    <ul>
+                        <li>Salchicha colombiana</li>
+                        <li>Queso fresco</li>
+                        <li>Aguacate fresco</li>
+                        <li>Salsa rosa</li>
+                        <li>Cebolla</li>
+                        <li>Pan de hot dog</li>
+                    </ul>
+                </div>
+                <div class="card-bottom">
+                    <span class="price">$13.000</span>
+                    <button class="btn-add" onclick="add('Perro Latino', 13000)">AGREGAR +</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="perros">
+            <img src="assets/dog-4.webp" class="card-img" alt="Perro Express">
+            <div class="card-info">
+                <h3>PERRO EXPRESS</h3>
+                <p>Salchicha tradicional con cebolla, tomate y mayonesa.</p>
+                <button class="btn-ingredients" onclick="toggleIngredients(this)">
+                    <i class="fas fa-utensils"></i> Ver ingredientes
+                </button>
+                <div class="ingredients-list" style="display:none;">
+                    <ul>
+                        <li>Salchicha tradicional</li>
+                        <li>Cebolla</li>
+                        <li>Tomate</li>
+                        <li>Mayonesa</li>
+                        <li>Pan de hot dog</li>
+                    </ul>
+                </div>
+                <div class="card-bottom">
+                    <span class="price">$10.000</span>
+                    <button class="btn-add" onclick="add('Perro Express', 10000)">AGREGAR +</button>
+                </div>
+            </div>
+        </div>
+        <!-- BEBIDAS -->
+        <div class="product-card" data-cat="bebidas">
+            <img src="assets/coca-cola.webp" class="card-img" alt="Coca Cola">
+            <div class="card-info">
+                <h3>COCA-COLA</h3>
+                <p>Botella 400ml bien helada.</p>
+                <button class="btn-ingredients" onclick="toggleIngredients(this)">
+                    <i class="fas fa-utensils"></i> Ver ingredientes
+                </button>
+                <div class="ingredients-list" style="display:none;">
+                    <ul>
+                        <li>Coca-Cola 400ml</li>
+                        <li>Hielo</li>
+                    </ul>
+                </div>
+                <div class="card-bottom">
+                    <span class="price">$4.000</span>
+                    <button class="btn-add" onclick="add('Coca Cola', 4000)">AGREGAR +</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="bebidas">
+            <img src="assets/jugo-1.webp" class="card-img" alt="Jugos Natural">
+            <div class="card-info">
+                <h3>JUGO NATURAL</h3>
+                <p>Jugos naturales de mango, lulo o maracuyá.</p>
+                <button class="btn-ingredients" onclick="toggleIngredients(this)">
+                    <i class="fas fa-utensils"></i> Ver ingredientes
+                </button>
+                <div class="ingredients-list" style="display:none;">
+                    <ul>
+                        <li>Jugo de mango natural</li>
+                        <li>Jugo de lulo natural</li>
+                        <li>Jugo de maracuyá natural</li>
+                        <li>Hielo</li>
+                        <li>Azúcar (opcional)</li>
+                    </ul>
+                </div>
+                <div class="card-bottom">
+                    <span class="price">$5.000</span>
+                    <button class="btn-add" onclick="add('Jugo Natural', 5000)">AGREGAR +</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="bebidas">
+            <img src="assets/jugo-2.webp" class="card-img" alt="Limonada Coco">
+            <div class="card-info">
+                <h3>LIMONADA COCO</h3>
+                <p>Limonada natural con leche de coco.</p>
+                <button class="btn-ingredients" onclick="toggleIngredients(this)">
+                    <i class="fas fa-utensils"></i> Ver ingredientes
+                </button>
+                <div class="ingredients-list" style="display:none;">
+                    <ul>
+                        <li>Limón natural</li>
+                        <li>Leche de coco</li>
+                        <li>Azúcar</li>
+                        <li>Hielo</li>
+                        <li>Agua</li>
+                    </ul>
+                </div>
+                <div class="card-bottom">
+                    <span class="price">$7.000</span>
+                    <button class="btn-add" onclick="add('Limonada Coco', 7000)">AGREGAR +</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="bebidas">
+            <img src="assets/agua-mineral.webp" class="card-img" alt="Agua Mineral">
+            <div class="card-info">
+                <h3>AGUA MINERAL</h3>
+                <p>Agua sin gas 500ml.</p>
+                <button class="btn-ingredients" onclick="toggleIngredients(this)">
+                    <i class="fas fa-utensils"></i> Ver ingredientes
+                </button>
+                <div class="ingredients-list" style="display:none;">
+                    <ul>
+                        <li>Agua purificada 500ml</li>
+                        <li>Hielo</li>
+                    </ul>
+                </div>
+                <div class="card-bottom">
+                    <span class="price">$3.000</span>
+                    <button class="btn-add" onclick="add('Agua Mineral', 3000)">AGREGAR +</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESEÑAS -->
+    <div class="reviews">
+        <h2>CLIENTES FELICES</h2>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="review-text">"La mejor burger de Cúcuta, llegó caliente y rápido." - Juan P.</p>
+    </div>
+
+    <!-- FOOTER INFO -->
+    <footer class="info-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>UBICACIÓN</h4>
+                <p>Av. Cero #12-34, Cúcuta</p>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.618082684329!2d-72.50448982499451!3d7.830183592190854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e6647a9f28be687%3A0xd34869996f013b49!2sSergio%20Multimedia!5e0!3m2!1ses-419!2sco!4v1771360142270!5m2!1ses-419!2sco" 
+                width="100%" height="250" style="border:0; width:100%;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="footer-col">
+                <h4>HORARIOS</h4>
+                <p>Lun - Jue: 5:00 PM - 11:00 PM</p>
+                <p>Vie - Dom: 5:00 PM - 1:00 AM</p>
+            </div>
+            <div class="footer-col">
+                <h4>QUIÉNES SOMOS</h4>
+                <p>Somos Urban Grill, pasión por las mejores hamburguesas artesanales.</p>
+                <br>
+                <h4>BLOG</h4>
+                <a href="#">Visita nuestro blog</a>
+            </div>
+            <div class="footer-col">
+                <h4>LEGAL</h4>
+                <a href="terminos.html">Términos y condiciones</a>
+                <a href="#">Política de privacidad</a>
+            </div>
+        </div>
+        <p style="margin-top:30px; border-top:1px solid var(--gray-200); padding-top:20px; color:var(--gray-500); font-size:0.85rem;">&copy; 2026 Urban Grill. By Sermultimedia.</p>
+    </footer>
+
+    <!-- MODAL CARRITO -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h2 style="color:var(--black); font-family:'Inter'; text-transform:uppercase; font-weight:600; letter-spacing:1px;">Tu Pedido</h2>
+                <i class="fas fa-times" style="color:var(--gray-600); font-size:1.5rem; cursor:pointer;"
+                    onclick="toggleCart()"></i>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <!-- Se llena con JS -->
+                <p style="text-align:center; color:var(--gray-400); margin-top:50px;">Tu carrito está vacío 🍔</p>
+            </div>
+
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>TOTAL:</span>
+                    <span id="cartTotal">$0</span>
+                </div>
+                <button class="btn-whatsapp" onclick="checkout()">
+                    <i class="fab fa-whatsapp"></i> ENVIAR PEDIDO
+                </button>
+                <button class="btn-keep" onclick="toggleCart()">Seguir Agregando</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/burguer.js"></script>
+</body>
+
+</html>
